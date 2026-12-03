@@ -1,0 +1,111 @@
+
+import { test, expect } from '@playwright/test';
+
+test.describe('User Registration', () => {
+
+  test('Register and delete account', async ({ page }) => {
+
+    // 1. Open Homepage
+    await page.goto('https://automationexercise.com');
+
+    // 2. Verify Homepage
+    await expect(
+      page.getByRole('heading', {
+        name: 'Full-Fledged practice website for Automation Engineers'
+      }).first()
+    ).toBeVisible();
+
+    // 3. Click Signup / Login
+    await page.locator('a[href="/login"]').click();
+
+    // 4. Verify New User Signup
+    await expect(
+      page.getByText('New User Signup!', { exact: true })
+    ).toBeVisible();
+
+    // 5. Enter Name and Email
+    const email = `quynh${Date.now()}@example.com`;
+
+    await page.locator('[data-qa="signup-name"]')
+      .fill('Nguyen Ngoc Quynh');
+
+    await page.locator('[data-qa="signup-email"]')
+      .fill(email);
+
+    // 6. Click Signup
+    await page.locator('[data-qa="signup-button"]').click();
+
+    // 7. Verify Account Information
+    await expect(
+      page.getByText('Enter Account Information', {
+        exact: true
+      })
+    ).toBeVisible();
+
+    // 8. Fill Account Information
+    await page.locator('input[name="title"][value="Mrs"]').check();
+
+    await page.locator('[data-qa="password"]')
+      .fill('123456');
+
+    await page.locator('select[name="days"]')
+      .selectOption('11');
+
+    await page.locator('select[name="months"]')
+      .selectOption('11');
+
+    await page.locator('select[name="years"]')
+      .selectOption('1990');
+
+    await page.locator('[data-qa="first_name"]')
+      .fill('Quynh');
+
+    await page.locator('[data-qa="last_name"]')
+      .fill('Nguyen Thi');
+
+    await page.locator('[data-qa="address"]')
+      .fill('123 Main Street');
+
+    await page.locator('[data-qa="state"]')
+      .fill('Dong Nai');
+
+    await page.locator('[data-qa="city"]')
+      .fill('Bien Hoa');
+
+    await page.locator('[data-qa="zipcode"]')
+      .fill('70000');
+
+    await page.locator('[data-qa="mobile_number"]')
+      .fill('0123456789');
+
+    // Optional checkboxes
+    await page.locator('#newsletter').check();
+    await page.locator('#optin').check();
+
+    // 9. Create Account
+    await page.locator('[data-qa="create-account"]').click();
+
+    // 10. Verify Account Created
+    await expect(
+      page.getByText('Account Created!', { exact: true })
+    ).toBeVisible();
+
+    // Continue
+    await page.locator('[data-qa="continue-button"]').click();
+
+    // 11. Verify Logged in as username
+    await expect(
+      page.getByText('Logged in as', { exact: false })
+    ).toBeVisible();
+
+    // 12. Delete Account
+    await page.locator('a[href="/delete_account"]').click();
+
+    // 13. Verify Account Deleted
+    await expect(
+      page.getByText('Account Deleted!', { exact: true })
+    ).toBeVisible();
+
+  });
+
+});
