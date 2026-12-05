@@ -1,10 +1,16 @@
 import { test, expect } from '@playwright/test';
 
+// The site loads many Google ads. They can stall the page's load event past the test
+// timeout and open full-page ads over buttons, so block them before each test.
+test.beforeEach(async ({ page }) => {
+  await page.route(/googlesyndication|doubleclick|adtrafficquality|fundingchoicesmessages|googleadservices/, route => route.abort());
+});
+
 // Test Case 1: Register User (automationexercise.com/test_cases)
 test('Register User', async ({ page }) => {
 
   // 1-3. Launch browser, open the home page, verify it is visible
-  await page.goto('http://automationexercise.com/');
+  await page.goto('/');
   await expect(page).toHaveTitle('Automation Exercise');
   await expect(page.getByRole('img', { name: 'Website for automation practice' })).toBeVisible();
 
@@ -57,5 +63,5 @@ test('Register User', async ({ page }) => {
   await page.getByRole('link', { name: 'Delete Account' }).click();
   await expect(page.getByTestId('account-deleted')).toHaveText('Account Deleted!');
   await page.getByTestId('continue-button').click();
-  await expect(page).toHaveURL('http://automationexercise.com/');
+  await expect(page).toHaveURL('/');
 });
