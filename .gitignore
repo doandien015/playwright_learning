@@ -26,3 +26,6 @@ debug-page.html
 .playwright-mcp
 
 /download
+
+# Playwright
+/playwright/.auth/
