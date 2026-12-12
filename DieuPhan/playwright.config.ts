@@ -34,7 +34,7 @@ export default defineConfig({
     headless: false,
     channel: 'chrome',
   },
-
+timeout: 90_000,
   /* Configure projects for major browsers */
   projects: [
     {

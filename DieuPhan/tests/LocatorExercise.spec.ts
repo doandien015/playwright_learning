@@ -1,18 +1,23 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 import * as dotenv from 'dotenv';
 import * as path from 'node:path';
 
 import { LoginPage } from '../pageobjects/LoginPage';
+import { ProductPage } from '../pageobjects/ProductPage';
 
 dotenv.config({ path: path.resolve(__dirname, '../utils/.env.example') });
 
-test('Locator Exercises', async ({ page }) => {
+const usernamePerformance = process.env.USER_PERFORMANCE ?? '';
+const password = process.env.USER_PASSWORD ?? '';
+
+test('Test A: Swag Labs order as performance_glitch_user', async ({ page }) => {
+  test.setTimeout(180_000);
 
   const loginPage = new LoginPage(page);
+  await loginPage.login(usernamePerformance, password);
 
-  const username = process.env.USER_STANDARD ?? '';
-  const password = process.env.USER_PASSWORD ?? '';
-
-  await loginPage.login(username, password);
+  const productPage = new ProductPage(page);
+  await productPage.Add_Cheapest_Product();
+  await productPage.Checkout_Order();
 
 });
