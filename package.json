@@ -1,0 +1,21 @@
+{
+  "name": "playwright_learning",
+  "version": "1.0.0",
+  "description": "A shared repository for practicing [Playwright](https://playwright.dev/) automation testing. Each day has its own folder containing exercises, and everyone contributes their own solutions in a personal subfolder via pull requests.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/doandien015/playwright_learning.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/doandien015/playwright_learning/issues"
+  },
+  "homepage": "https://github.com/doandien015/playwright_learning#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}
